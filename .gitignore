@@ -1,0 +1,9 @@
+# Files Git should NOT track
+
+# Personal Claude Code settings (may differ per computer)
+.claude/settings.local.json
+
+# Windows / macOS system files
+Thumbs.db
+desktop.ini
+.DS_Store

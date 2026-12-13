@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations – Madagascar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Destinations</h1>
+
+    <!-- The search box: the user types here, JavaScript listens for changes -->
+    <input id="search" type="search" placeholder="Search by name, region or tag...">
+
+    <!-- Empty container: JavaScript fills it with one card per item -->
+    <section id="card-list"></section>
+  </main>
+
+  <!-- data.js must load first: app.js uses the regions and items it defines -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
