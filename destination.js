@@ -35,7 +35,7 @@ function renderSection(heading, places) {
 if (!item) {
   pageEl.innerHTML = `
     <h1>Destination not found</h1>
-    <p>We couldn't find that destination. <a href="index.html">See all destinations</a>.</p>
+    <p>We couldn't find that destination. <a href="destinations.html">See all destinations</a>.</p>
   `;
 } else {
   document.title = `${item.title} – Madagascar`; // browser tab title

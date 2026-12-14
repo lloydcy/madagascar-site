@@ -1,5 +1,5 @@
-// DESTINATIONS LIST PAGE (index.html)
-// The data (regions and items) lives in data.js, which index.html loads first.
+// DESTINATIONS LIST PAGE (destinations.html)
+// The data (regions and items) lives in data.js; createCard() lives in shared.js.
 
 // 1. GRAB PAGE ELEMENTS from index.html by their id.
 const listEl = document.getElementById("card-list");
@@ -32,21 +32,7 @@ function render(itemsToShow) {
     grid.className = "card-grid";
 
     for (const item of regionItems) {
-      // Each card is a link (<a>) to the destination page, with the item's id in the URL.
-      const card = document.createElement("a");
-      card.className = "card";
-      card.href = `destination.html?id=${item.id}`;
-      // Only show aliases if this item has them (avoids printing "undefined").
-      const aliasLine = item.aliases
-        ? `<p class="aliases">also: ${item.aliases.join(", ")}</p>`
-        : "";
-      card.innerHTML = `
-        <h3>${item.title}</h3>
-        ${aliasLine}
-        <p>${item.description}</p>
-        ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
-      `;
-      grid.appendChild(card);
+      grid.appendChild(createCard(item)); // createCard comes from shared.js
     }
 
     listEl.appendChild(grid);

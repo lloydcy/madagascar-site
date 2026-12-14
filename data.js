@@ -200,3 +200,7 @@ const items = [
     ],
   },
 ];
+
+// Destinations shown under "Top Destinations" on the landing page, by id, in this order.
+// Edit this list to change which ones are featured.
+const featured = ["nosy-be", "morondava", "antananarivo", "ranomafana"];

@@ -18,6 +18,12 @@ A tourism website for Madagascar, built as a learning project.
   - Food (places to eat)
   - Sites (things to see and do)
 - **General Madagascar information:** practical and background info for visitors.
+- **Landing page sections (in order):** Why Madagascar?, Top Destinations, History, Culture, Wildlife, Language.
+  Text is lorem ipsum placeholder; the owner will write it. Language will later get useful phrases
+  and links to language-learning tools.
+- **Region menu (on every page):** the regions across the top; hover/click a region to see a dropdown
+  of its destinations. Regions are NOT clickable/pages yet; only destinations are links.
+  On phones it collapses behind a ☰ button and regions expand as an accordion.
 
 ## Regions (decided)
 Tourist regions, in this order, with their destinations:
@@ -40,10 +46,13 @@ Destination descriptions are placeholder drafts written by Claude; the owner wil
 ## Tech setup (current)
 - Plain HTML, CSS and JavaScript; no framework, no build step.
 - Files:
-  - `data.js`: shared data (regions + destinations). Each destination's `region` must exactly match a name in `regions`; `id` is used in URLs and should not change.
-  - `index.html` + `app.js`: destinations list grouped by region, with search.
+  - `data.js`: shared data (regions, destinations, `featured` ids for the landing page). Each destination's `region` must exactly match a name in `regions`; `id` is used in URLs and should not change.
+  - `shared.js`: loaded by every page. Builds the header (region menu) and footer from the data, and provides `createCard(item)`.
+  - `index.html` + `home.js`: landing page.
+  - `destinations.html` + `app.js`: destinations list grouped by region, with search.
   - `destination.html` + `destination.js`: one template page for every destination, chosen by `?id=` in the URL.
-  - `style.css`: styles for both pages.
+  - `style.css`: styles for all pages; phone layout is in the `@media (max-width: 700px)` block at the end.
+  - Every page loads scripts in this order: `data.js`, `shared.js`, then its own script.
 - Preview: `.claude/serve.ps1` serves the folder at http://localhost:8080 (Python and Node are not installed).
 - Git: installed at `C:\Program Files\Git\cmd\git.exe` (may not be on PATH in older sessions).
   This folder is a Git repository on branch `main`. Commit identity is set for this project only:

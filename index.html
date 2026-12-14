@@ -3,22 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Destinations – Madagascar</title>
+  <title>Madagascar – Travel Guide</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Destinations</h1>
+  <!-- Filled by shared.js: site name + region menu -->
+  <header id="site-header"></header>
 
-    <!-- The search box: the user types here, JavaScript listens for changes -->
-    <input id="search" type="search" placeholder="Search by name, region or tag...">
+  <!-- Banner. Placeholder gradient until there are photos. -->
+  <section class="hero">
+    <h1>Madagascar</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </section>
 
-    <!-- Empty container: JavaScript fills it with one card per item -->
-    <section id="card-list"></section>
+  <!-- Quick links to the sections on this page (the # jumps to the element with that id) -->
+  <nav class="section-links">
+    <a href="#why">Why Madagascar?</a>
+    <a href="#top-destinations">Top Destinations</a>
+    <a href="#history">History</a>
+    <a href="#culture">Culture</a>
+    <a href="#wildlife">Wildlife</a>
+    <a href="#language">Language</a>
+  </nav>
+
+  <main class="landing">
+    <section id="why" class="landing-section">
+      <div class="inner">
+        <h2>Why Madagascar?</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </section>
+
+    <section id="top-destinations" class="landing-section">
+      <div class="inner">
+        <h2>Top Destinations</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <!-- Filled by home.js with cards for the "featured" ids in data.js -->
+        <div id="featured-cards" class="card-grid"></div>
+        <p><a class="see-all" href="destinations.html">See all destinations →</a></p>
+      </div>
+    </section>
+
+    <section id="history" class="landing-section">
+      <div class="inner">
+        <h2>History</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </section>
+
+    <section id="culture" class="landing-section">
+      <div class="inner">
+        <h2>Culture</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </section>
+
+    <section id="wildlife" class="landing-section">
+      <div class="inner">
+        <h2>Wildlife</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </section>
+
+    <section id="language" class="landing-section">
+      <div class="inner">
+        <h2>Language</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <!-- Planned: useful phrases and links to language-learning tools -->
+        <p class="coming-soon">Useful phrases and language-learning links coming soon.</p>
+      </div>
+    </section>
   </main>
 
-  <!-- data.js must load first: app.js uses the regions and items it defines -->
+  <!-- Filled by shared.js -->
+  <footer id="site-footer"></footer>
+
+  <!-- Order matters: data first, then shared code, then this page's code -->
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="shared.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
