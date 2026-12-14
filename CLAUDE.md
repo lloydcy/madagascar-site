@@ -38,9 +38,16 @@ Tourist regions, in this order, with their destinations:
 Names in brackets are aliases: alternative names that search also matches.
 Destination descriptions are placeholder drafts written by Claude; the owner will rewrite them later.
 
+## Visual design (decided)
+- Palette taken from a Tsingy Rouge reference photo: burnt red header, orange accents, sand/cream
+  backgrounds, dusk blue labels, night-sky footer. Defined once as CSS variables at the top of `style.css`.
+- Headings serif (Georgia), body sans-serif.
+- Cover photo: `images/hero-baobabs.jpg` (baobabs at night), owned by the site owner.
+- The Tsingy reference photo is NOT licensed: never add it to the site. Only use photos the owner
+  has the rights to.
+
 ## Open questions (fill in as decided)
 - Audience and language(s): English only, or also French?
-- Look and feel: photo-heavy, minimal, magazine-style?
 - Extra features: map, contact/booking form?
 
 ## Tech setup (current)
