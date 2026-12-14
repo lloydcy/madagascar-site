@@ -45,4 +45,8 @@ Destination descriptions are placeholder drafts written by Claude; the owner wil
   - `destination.html` + `destination.js`: one template page for every destination, chosen by `?id=` in the URL.
   - `style.css`: styles for both pages.
 - Preview: `.claude/serve.ps1` serves the folder at http://localhost:8080 (Python and Node are not installed).
-- Git and Node.js not yet installed; planned for later lessons.
+- Git: installed at `C:\Program Files\Git\cmd\git.exe` (may not be on PATH in older sessions).
+  This folder is a Git repository on branch `main`. Commit identity is set for this project only:
+  name `lloydcy`, placeholder email `lloydcy@example.com` (owner doesn't want a real email in public history;
+  switch to a GitHub noreply address if the project is published on GitHub).
+- Node.js not yet installed.
