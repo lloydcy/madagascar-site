@@ -87,7 +87,7 @@ const items = [
       {
         name: "Chongqing Restaurant", price: 2, area: "Mahajungabe",
         description: "Chinese. Family style.",
-        // map: TODO — the link provided was C'Bon's, so it's left out until the right one is added
+        map: "https://www.google.com/maps/place/Chongqing+Restaurant/@-15.7261329,46.3116343,18.25z/data=!4m6!3m5!1s0x2203fb0048c867cd:0x99a764ea2ad80ec7!8m2!3d-15.7266322!4d46.3106863!16s%2Fg%2F11vr7xw39k",
       },
       {
         name: "Planète Nours", price: 2, area: "Mahajungabe",
@@ -95,7 +95,7 @@ const items = [
         map: "https://www.google.com/maps/place/Plan%C3%A8te+Nours/@-15.7248533,46.3092979,16z/data=!4m6!3m5!1s0x2203fbef4470ee39:0x50be9443e7469949!8m2!3d-15.7248534!4d46.3120553!16s%2Fg%2F11yz9rlq_2",
       },
       {
-        name: "Bord", price: 1, area: "Bord",
+        name: "Bord de la mer", price: 1, area: "Bord de la mer",
         description: "Skewers. Soup. Build your own tacos. Local favorite.",
         map: "https://www.google.com/maps/place/Bord+de+la+mer/@-15.7231002,46.3038463,17z/data=!4m6!3m5!1s0x2203fb81f2c9c731:0x88e496416be5c871!8m2!3d-15.7258016!4d46.304402!16s%2Fg%2F11fky_3kkl",
       },
