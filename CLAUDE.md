@@ -25,6 +25,28 @@ A tourism website for Madagascar, built as a learning project.
   of its destinations. Regions are NOT clickable/pages yet; only destinations are links.
   On phones it collapses behind a ☰ button and regions expand as an accordion.
 
+## Content rule
+- **Placeholder content only** (lorem ipsum, clearly fake "Example ..." names, example.com links)
+  until the owner provides real information. Do not add real hotels, restaurants, operators, prices,
+  coordinates or directions on your own.
+- Morondava holds placeholder example content that exercises every component; it is marked in data.js.
+
+## Destination page (decided)
+- Order: cover photo with name → section links → map (top right) → sections.
+- Sections: Things to see, How to get there, Lodging, Food, History & Culture. Each link jumps to its section.
+- Map floats top right; content flows beside it, then full width below it (CSS float). Full width on phones.
+- **Hide-if-missing rule:** any field, card or section without data is not shown, and neither is its link.
+- Data model per type is documented at the top of `data.js`:
+  - Attraction: name, description (What is it?), why, cost (list of lines), type (hidden, for future search),
+    gettingThere, operatorIds.
+  - Lodging: name, photo (shown left), cost, description, website.
+  - Restaurant: name, price (1–3 shown as $–$$$), description, website.
+  - Tour operators: stored once in the `operators` list, referenced by id (may get their own pages later).
+  - History & Culture is per destination.
+- Each type has its own render function (component) in `destination.js`.
+- Cover photos go in `images/destinations/<id>.jpg`.
+- Planned: operator pages; a search over attractions using `type`.
+
 ## Regions (decided)
 Tourist regions, in this order, with their destinations:
 - **Northwest:** Mahajanga (Mahajunga, Majunga)

@@ -131,17 +131,56 @@ main {
   text-decoration: underline;
 }
 
+/* Cover banner with the destination's name.
+   Without a photo it shows these fallback colours; with one, destination.js
+   sets the photo as the background and adds the "has-photo" class. */
+.dest-cover {
+  background: linear-gradient(135deg, var(--color-night), var(--color-rust-dark) 65%, var(--color-rust));
+  background-size: cover;
+  background-position: center;
+  color: white;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end; /* name sits at the bottom of the banner */
+}
+
+.dest-cover.has-photo {
+  min-height: 420px;
+}
+
+.dest-cover-inner {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.dest-cover h1 {
+  font-size: 56px;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dest-cover .region-label {
+  color: var(--color-clay);
+}
+
+.dest-cover .aliases {
+  color: rgba(255, 255, 255, 0.85);
+  margin: 4px 0 0;
+}
+
+/* Destination pages are wider than the list page, to fit the map beside the content */
+main.destination-main {
+  max-width: 1000px;
+}
+
 #destination {
   background: var(--color-cream);
   border-radius: 10px;
   padding: 24px;
   box-shadow: 0 1px 4px rgba(46, 36, 31, 0.12);
-  border-top: 4px solid var(--color-rust);
-}
-
-#destination h1 {
-  font-size: 40px;
-  margin: 0 0 4px;
 }
 
 .region-label {
@@ -153,49 +192,170 @@ main {
   margin: 0 0 4px;
 }
 
-#destination .aliases {
-  color: var(--color-dusk);
-  margin: 0 0 12px;
+/* Section links at the top of the destination page (styled by .section-links, shared with the landing page) */
+.dest-section-links {
+  margin-bottom: 20px;
+}
+
+/* MAP: floats on the right. Content flows down its left side,
+   then widens to full width once it's below the map. */
+.dest-map {
+  float: right;
+  width: 340px;
+  margin: 0 0 20px 24px;
+}
+
+.dest-map iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-clay); /* shows while loading, or if offline */
+}
+
+.dest-map a {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-rust);
 }
 
 .lead {
   font-size: 18px;
+  line-height: 1.6;
   color: var(--color-text-muted);
+  margin-top: 0;
+}
+
+.tags {
+  margin-bottom: 8px;
 }
 
 .detail-section {
-  margin-top: 28px;
+  margin-top: 32px;
+  scroll-margin-top: 70px; /* so the sticky header doesn't cover the heading after a jump */
 }
 
+/* display: flow-root makes a box sit BESIDE the floating map instead of running
+   underneath it (otherwise the underline and card backgrounds would slide under the map). */
 .detail-section h2 {
-  font-size: 22px;
+  display: flow-root;
+  font-size: 24px;
   color: var(--color-rust-dark);
   padding-bottom: 6px;
   border-bottom: 2px solid var(--color-clay);
 }
 
-.place-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.place-list li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-sand);
-}
-
-.place-list strong {
-  display: block;
-}
-
-.place-list span {
+.detail-section > p {
+  line-height: 1.7;
   color: var(--color-text-muted);
 }
 
-.empty-section {
+/* ---------- Destination page cards (attraction, lodging, restaurant) ---------- */
+
+.info-card {
+  display: flow-root; /* beside the map while next to it, full width once below it */
+  background: #fffdf9;
+  border: 1px solid var(--color-clay);
+  border-left: 4px solid var(--color-orange);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.info-card h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.info-card p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* A labelled field inside a card, e.g. "WHY SEE IT?" + text */
+.field {
+  margin-bottom: 10px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--color-dusk);
-  font-style: italic;
+  margin-bottom: 2px;
+}
+
+.field ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-text-muted);
+}
+
+.operator-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.operator-list li {
+  margin-bottom: 4px;
+}
+
+.website-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-rust);
+  text-decoration: none;
+}
+
+.website-link:hover {
+  text-decoration: underline;
+}
+
+/* Lodging: photo on the left, details on the right (flexbox puts them side by side) */
+.lodging-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.lodging-photo {
+  width: 160px;
+  height: 120px;
+  object-fit: cover; /* crop to fill the box without stretching */
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.lodging-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Restaurant price: $, $$ or $$$ */
+.price {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-orange);
+  margin-left: 6px;
+}
+
+/* How to get there: numbered steps */
+.steps {
+  display: flow-root;
+  padding-left: 24px;
+  color: var(--color-text-muted);
+}
+
+.steps li {
+  margin-bottom: 6px;
+  line-height: 1.5;
 }
 
 /* ---------- Site header + region menu (built by shared.js) ---------- */
@@ -511,7 +671,29 @@ main.landing {
     padding: 16px;
   }
 
-  #destination h1 {
-    font-size: 32px;
+  /* Destination page: map full width, no float, so nothing is squeezed beside it */
+  .dest-map {
+    float: none;
+    width: 100%;
+    margin: 0 0 20px;
+  }
+
+  .dest-cover,
+  .dest-cover.has-photo {
+    min-height: 220px;
+  }
+
+  .dest-cover h1 {
+    font-size: 38px;
+  }
+
+  /* Lodging: photo on top instead of on the left */
+  .lodging-card {
+    flex-direction: column;
+  }
+
+  .lodging-photo {
+    width: 100%;
+    height: 180px;
   }
 }
