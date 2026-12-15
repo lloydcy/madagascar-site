@@ -70,7 +70,7 @@ function renderOperator(operator) {
   return `<li><strong>${operator.name}</strong>${contact} ${websiteLink(operator.website)}</li>`;
 }
 
-// ATTRACTION ("Things to see")
+// ATTRACTION ("What to see")
 function renderAttractionCard(attraction) {
   // Look up each operator id in the shared operators list (data.js).
   // .filter(Boolean) drops any id that wasn't found (e.g. a typo), instead of breaking the page.
@@ -121,7 +121,7 @@ function renderStayArea(area) {
   `;
 }
 
-// RESTAURANT ("Food"). price is stored as a number (1–3) and displayed as $, $$ or $$$.
+// RESTAURANT or BAR ("What to eat", "Where to drink"). price is stored as a number (1–3) and displayed as $, $$ or $$$.
 function renderRestaurantCard(restaurant) {
   const price = [1, 2, 3].includes(restaurant.price)
     ? `<span class="price" title="Price level ${restaurant.price} of 3">${"$".repeat(restaurant.price)}</span>`
@@ -190,7 +190,7 @@ if (!item) {
 
   // All possible sections, in page order. Each one's html is "" when it has no content...
   const sections = [
-    { id: "see", heading: "Things to see",
+    { id: "see", heading: "What to see",
       html: renderList(item.see, renderAttractionCard, "card-stack") },
     { id: "getting-there", heading: "How to get there",
       html: hasContent(item.gettingThere)
@@ -198,8 +198,11 @@ if (!item) {
         : "" },
     { id: "stay", heading: "Where to stay",
       html: renderList(item.stay, renderStayArea, "card-stack") },
-    { id: "food", heading: "Food & Drink",
+    { id: "eat", heading: "What to eat",
       html: renderList(item.eat, renderRestaurantCard, "card-stack") },
+    // Bars use the same component as restaurants: same fields, same card.
+    { id: "drink", heading: "Where to drink",
+      html: renderList(item.drink, renderRestaurantCard, "card-stack") },
     { id: "history", heading: "History & Culture",
       html: paragraph(item.history) },
   ].filter(section => section.html !== ""); // ...and empty ones are dropped here.

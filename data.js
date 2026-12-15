@@ -27,10 +27,11 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   aliases       other names people search for
 //   image         cover photo, e.g. "images/destinations/morondava.jpg"
 //   coords        [latitude, longitude] for the map
-//   see           list of ATTRACTIONS     (Things to see)
+//   see           list of ATTRACTIONS     (What to see)
 //   gettingThere  list of steps           (How to get there)
 //   stay          list of STAY AREAS      (Where to stay)
-//   eat           list of RESTAURANTS     (Food & Drink: restaurants, cafés and bars)
+//   eat           list of RESTAURANTS     (What to eat: restaurants and cafés)
+//   drink         list of RESTAURANTS     (Where to drink: bars; same fields as a restaurant)
 //   history       paragraph               (History & Culture)
 //
 // ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], type (hidden, for search),
@@ -104,11 +105,6 @@ const items = [
         map: "https://www.google.com/maps/place/L'enxaneta/@-15.7231722,46.3101764,17z/data=!4m6!3m5!1s0x2203fb309b6aaaab:0xd8cec8776b6ae935!8m2!3d-15.7238125!4d46.3114531!16s%2Fg%2F11c2p92l6t",
       },
       {
-        name: "Kali…tao", price: 2, area: "Mahajungabe",
-        description: "Karaoke bar.",
-        map: "https://www.google.com/maps/place/Kali...tao/@-15.7231722,46.3101764,17z/data=!4m6!3m5!1s0x2203fb2ccc887379:0x27a5d70eb52eb5f5!8m2!3d-15.7221036!4d46.3130744!16s%2Fg%2F11rd9t75_0",
-      },
-      {
         name: "C'Bon", price: 1, area: "Mahajungabe",
         description: "Cheap. Local option.",
         map: "https://www.google.com/maps/place/C'Bon/@-15.7236414,46.3075736,17z/data=!4m7!3m6!1s0x2203fb4d8f5401bb:0x501349e281914626!8m2!3d-15.7236414!4d46.3101485!10e9!16s%2Fg%2F11rgdldw4v",
@@ -117,11 +113,6 @@ const items = [
         name: "Chongqing Restaurant", price: 2, area: "Mahajungabe",
         description: "Chinese. Family style.",
         map: "https://www.google.com/maps/place/Chongqing+Restaurant/@-15.7261329,46.3116343,18.25z/data=!4m6!3m5!1s0x2203fb0048c867cd:0x99a764ea2ad80ec7!8m2!3d-15.7266322!4d46.3106863!16s%2Fg%2F11vr7xw39k",
-      },
-      {
-        name: "Planète Nours", price: 2, area: "Mahajungabe",
-        description: "Bar.",
-        map: "https://www.google.com/maps/place/Plan%C3%A8te+Nours/@-15.7248533,46.3092979,16z/data=!4m6!3m5!1s0x2203fbef4470ee39:0x50be9443e7469949!8m2!3d-15.7248534!4d46.3120553!16s%2Fg%2F11yz9rlq_2",
       },
       {
         name: "Bord de la mer", price: 1, area: "Bord de la mer",
@@ -147,6 +138,18 @@ const items = [
         name: "Bolo", price: 2, area: "Tsara Mandroso",
         description: "Best pizza. Gelato.",
         map: "https://www.google.com/maps/place/Bolo+-+Italian+Restaurant+%26+Gelato/@-15.7060183,46.3210202,15.25z/data=!4m6!3m5!1s0x2203fbfb763c1f37:0xfc32b2d0c7052d52!8m2!3d-15.7057181!4d46.3213168!16s%2Fg%2F11k98q14kh",
+      },
+    ],
+    drink: [
+      {
+        name: "Kali…tao", price: 2, area: "Mahajungabe",
+        description: "Karaoke bar.",
+        map: "https://www.google.com/maps/place/Kali...tao/@-15.7231722,46.3101764,17z/data=!4m6!3m5!1s0x2203fb2ccc887379:0x27a5d70eb52eb5f5!8m2!3d-15.7221036!4d46.3130744!16s%2Fg%2F11rd9t75_0",
+      },
+      {
+        name: "Planète Nours", price: 2, area: "Mahajungabe",
+        description: "Bar.",
+        map: "https://www.google.com/maps/place/Plan%C3%A8te+Nours/@-15.7248533,46.3092979,16z/data=!4m6!3m5!1s0x2203fbef4470ee39:0x50be9443e7469949!8m2!3d-15.7248534!4d46.3120553!16s%2Fg%2F11yz9rlq_2",
       },
     ],
     history: LOREM_HISTORY,
@@ -344,6 +347,14 @@ const items = [
       {
         name: "Example Café",
         price: 2,
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        website: "https://example.com",
+      },
+    ],
+    drink: [
+      {
+        name: "Example Bar",
+        price: 1,
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
         website: "https://example.com",
       },

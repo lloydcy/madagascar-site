@@ -33,8 +33,10 @@ A tourism website for Madagascar, built as a learning project.
 
 ## Destination page (decided)
 - Order: cover photo with name → section links → map (top right) → sections.
-- Sections: Things to see, How to get there, Where to stay, Food & Drink, History & Culture. Each link jumps to its section.
-- Food & Drink holds restaurants, cafés and bars. Listings are the owner's personal favourites
+- Sections: What to see, How to get there, Where to stay, What to eat, Where to drink, History & Culture.
+  Each link jumps to its section.
+- What to eat (`eat`) holds restaurants and cafés; Where to drink (`drink`) holds bars, using the same
+  fields and card as restaurants. Listings are the owner's personal favourites
   (e.g. Mahajanga, from when the owner lived there).
 - Map floats top right; content flows beside it, then full width below it (CSS float). Full width on phones.
 - **Hide-if-missing rule:** any field, card or section without data is not shown, and neither is its link.
@@ -44,7 +46,7 @@ A tourism website for Madagascar, built as a learning project.
   - Where to stay: a list of neighbourhoods (stay areas: name, description), each with
     "Hotels in this area" (name, cost, description, website, map). The owner isn't a hotel expert,
     so the value is the neighbourhood advice; hotels are a few the owner knows, not a full guide.
-  - Restaurant: name, price (1–3 shown as $–$$$), description, website.
+  - Restaurant / bar: name, price (1–3 shown as $–$$$), area, description, website.
   - Tour operators: stored once in the `operators` list, referenced by id (may get their own pages later).
   - History & Culture is per destination.
   - Attractions, hotels and restaurants have an optional `map` field: a Google Maps link to the
