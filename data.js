@@ -151,6 +151,11 @@ const items = [
         description: "Bar.",
         map: "https://www.google.com/maps/place/Plan%C3%A8te+Nours/@-15.7248533,46.3092979,16z/data=!4m6!3m5!1s0x2203fbef4470ee39:0x50be9443e7469949!8m2!3d-15.7248534!4d46.3120553!16s%2Fg%2F11yz9rlq_2",
       },
+      {
+        name: "Village Touristique", price: 1,
+        description: "Road of beachfront bars.",
+        map: "https://www.google.com/maps/place/Village+Touristique/@-15.7074668,46.3157529,14.75z/data=!4m6!3m5!1s0x2203fb7dba0be9d3:0x19e1501813fd6edf!8m2!3d-15.7041944!4d46.3092814!16s%2Fg%2F11p013693j",
+      },
     ],
     history: LOREM_HISTORY,
     see: [
