@@ -47,6 +47,28 @@ A tourism website for Madagascar, built as a learning project.
 - Cover photos go in `images/destinations/<id>.jpg`.
 - Planned: operator pages; a search over attractions using `type`.
 
+## Planned: itineraries (not built yet)
+Build after a few destinations have real content (itineraries are made out of destinations).
+- **Pages:** `itineraries.html` (list of itinerary cards, filterable by duration, e.g. 1 week /
+  2 weeks / 3+ weeks) and `itinerary.html?id=...` (one template for every itinerary: overview,
+  day-by-day plan, recommendations, blog links).
+- **Data:** a new `itineraries` list in `data.js`. Stops reference destinations **by id** (store once,
+  refer by id, like operators), so they link to destination pages and can show name/region/photo.
+  ```js
+  { id, title, durationDays /* number, for filtering/sorting */, summary,
+    stops: [{ days: "1–2", destinationId, notes }],
+    blogs: [{ title, author, url }] }
+  ```
+- Possible extra: destination pages show "Featured in these itineraries" (search itineraries for the id).
+- Placeholder content only until the owner provides real itineraries and blog links.
+
+## Other planned features (not built yet)
+- Language section: useful phrases and links to language-learning tools.
+- Clickable regions / region pages.
+- Going live (publishing to a real web address).
+- Possibly a data check that warns about typos in data.js (mismatched region, unknown operator id,
+  duplicate id, price outside 1–3).
+
 ## Regions (decided)
 Tourist regions, in this order, with their destinations:
 - **Northwest:** Mahajanga (Mahajunga, Majunga)
