@@ -57,6 +57,11 @@ function renderList(list, component, className) {
   return `<div class="${className}">${list.map(component).join("")}</div>`;
 }
 
+// Neighbourhood line under a card's name, e.g. "📍 Village Touristique". "" if no area.
+function areaLine(area) {
+  return hasContent(area) ? `<p class="area">📍 ${area}</p>` : "";
+}
+
 // ---------- 3. COMPONENTS: one reusable function per type ----------
 
 // TOUR OPERATOR (shown inside an attraction card)
@@ -78,12 +83,14 @@ function renderAttractionCard(attraction) {
   return `
     <article class="info-card attraction-card" data-type="${attraction.type || ""}">
       <h3>${attraction.name}</h3>
+      ${areaLine(attraction.area)}
       ${field("What is it?", attraction.description)}
       ${field("Why see it?", attraction.why)}
       ${field("Cost", attraction.cost, bulletList)}
       ${field("Getting there", attraction.gettingThere)}
       ${field("Tour operators", attractionOperators,
               list => `<ul class="operator-list">${list.map(renderOperator).join("")}</ul>`)}
+      ${websiteLink(attraction.map, "Map")}
     </article>
   `;
 }
@@ -98,9 +105,11 @@ function renderLodgingCard(lodging) {
       ${photo}
       <div class="lodging-body">
         <h3>${lodging.name}</h3>
+        ${areaLine(lodging.area)}
         ${field("Cost", lodging.cost)}
         ${paragraph(lodging.description)}
         ${websiteLink(lodging.website)}
+        ${websiteLink(lodging.map, "Map")}
       </div>
     </article>
   `;
@@ -114,8 +123,10 @@ function renderRestaurantCard(restaurant) {
   return `
     <article class="info-card restaurant-card">
       <h3>${restaurant.name} ${price}</h3>
+      ${areaLine(restaurant.area)}
       ${paragraph(restaurant.description)}
       ${websiteLink(restaurant.website)}
+      ${websiteLink(restaurant.map, "Map")}
     </article>
   `;
 }

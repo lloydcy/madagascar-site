@@ -316,6 +316,18 @@ main.destination-main {
   text-decoration: underline;
 }
 
+/* Neighbourhood line under a card's name */
+.info-card .area {
+  font-size: 13px;
+  color: var(--color-dusk);
+  margin: -6px 0 8px;
+}
+
+/* Space between two links side by side, e.g. "Website ↗  Map ↗" */
+.website-link + .website-link {
+  margin-left: 14px;
+}
+
 /* Lodging: photo on the left, details on the right (flexbox puts them side by side) */
 .lodging-card {
   display: flex;

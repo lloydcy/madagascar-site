@@ -43,6 +43,8 @@ A tourism website for Madagascar, built as a learning project.
   - Restaurant: name, price (1–3 shown as $–$$$), description, website.
   - Tour operators: stored once in the `operators` list, referenced by id (may get their own pages later).
   - History & Culture is per destination.
+  - Attractions, lodgings and restaurants have an optional `map` field: a Google Maps link to the
+    place, shown as a "Map ↗" link. (Pins for every place on the destination map: planned later.)
 - Each type has its own render function (component) in `destination.js`.
 - Cover photos go in `images/destinations/<id>.jpg`.
 - Planned: operator pages; a search over attractions using `type`.

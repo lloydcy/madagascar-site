@@ -34,9 +34,12 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   history       paragraph               (History & Culture)
 //
 // ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], type (hidden, for search),
-//                gettingThere, operatorIds: ["operator id", ...] }
-// LODGING      { name, photo, cost, description, website }
-// RESTAURANT   { name, price (1, 2 or 3 → $, $$, $$$), description, website }
+//                gettingThere, operatorIds: ["operator id", ...], map }
+// LODGING      { name, photo, cost, description, website, map }
+// RESTAURANT   { name, price (1, 2 or 3 → $, $$, $$$), description, website, map }
+//   area = neighbourhood within the destination (attractions, lodgings, restaurants), e.g. "La Corniche".
+//   map = a Google Maps link to the place (in Google Maps: open the place, then copy the
+//         address bar or use Share → Copy link). Shown as a "Map ↗" link on the card.
 // OPERATOR     { id, name, contact, website }   — stored once in the operators list below
 const items = [
   // Northwest
@@ -44,7 +47,80 @@ const items = [
     id: "mahajanga", title: "Mahajanga", region: "Northwest", aliases: ["Mahajunga", "Majunga"],
     description: "Port city on the northwest coast, known for its seafront promenade and sunsets; gateway to Ankarafantsika National Park.",
     tags: ["Beach", "Ecotourism"],
-    stay: [], eat: [], history: LOREM_HISTORY,
+    stay: [],
+    eat: [
+      {
+        name: "Reg Halal Majunga", price: 1, area: "Mahajungabe",
+        description: "Great halal sandwiches.",
+        map: "https://www.google.com/maps/place/Reg+halal+majunga/@-15.7235422,46.3135728,19.5z/data=!4m6!3m5!1s0x2203fbeddbe3f10b:0xd7f9a384e7281100!8m2!3d-15.7237205!4d46.3135046!16s%2Fg%2F11s0gv11_1",
+      },
+      {
+        name: "AquaRhum", price: 2, area: "Mahajungabe",
+        description: "Café catering to expats. Breakfast. Functioning wifi. Billiards table.",
+        map: "https://www.google.com/maps/place/AQUARhum/@-15.7236243,46.3128678,18.5z/data=!4m6!3m5!1s0x2203fbd400e309cb:0x6ecea498b2e9b8ff!8m2!3d-15.7233875!4d46.3127344!16s%2Fg%2F11h6r451m6",
+      },
+      {
+        name: "Restaurant Karibo", price: 2, area: "Mahajungabe",
+        description: "Local favorite. Seafood. Large portion sizes. Great for family style.",
+        map: "https://www.google.com/maps/place/Restaurant+Karibo+Mahoraise/@-15.7237594,46.3127654,18.5z/data=!4m6!3m5!1s0x2203fb3a8ef4f053:0x32f6807ff0aa0f1a!8m2!3d-15.7229375!4d46.3124219!16s%2Fg%2F11g9q5n51y",
+      },
+      {
+        name: "Délice", price: 1, area: "Mahajungabe",
+        description: "Cheap. Local option.",
+        map: "https://www.google.com/maps/place/D%C3%A9lice/@-15.7236909,46.3129414,18z/data=!4m6!3m5!1s0x2203fb591f934e3f:0x7c2e0680be66b315!8m2!3d-15.7241044!4d46.3119826!16s%2Fg%2F11q9rd6938",
+      },
+      {
+        name: "L'enxaneta", price: 2, area: "Mahajungabe",
+        description: "Western food. Breakfast. Best ice cream in Madagascar.",
+        map: "https://www.google.com/maps/place/L'enxaneta/@-15.7231722,46.3101764,17z/data=!4m6!3m5!1s0x2203fb309b6aaaab:0xd8cec8776b6ae935!8m2!3d-15.7238125!4d46.3114531!16s%2Fg%2F11c2p92l6t",
+      },
+      {
+        name: "Kali…tao", price: 2, area: "Mahajungabe",
+        description: "Karaoke bar.",
+        map: "https://www.google.com/maps/place/Kali...tao/@-15.7231722,46.3101764,17z/data=!4m6!3m5!1s0x2203fb2ccc887379:0x27a5d70eb52eb5f5!8m2!3d-15.7221036!4d46.3130744!16s%2Fg%2F11rd9t75_0",
+      },
+      {
+        name: "C'Bon", price: 1, area: "Mahajungabe",
+        description: "Cheap. Local option.",
+        map: "https://www.google.com/maps/place/C'Bon/@-15.7236414,46.3075736,17z/data=!4m7!3m6!1s0x2203fb4d8f5401bb:0x501349e281914626!8m2!3d-15.7236414!4d46.3101485!10e9!16s%2Fg%2F11rgdldw4v",
+      },
+      {
+        name: "Chongqing Restaurant", price: 2, area: "Mahajungabe",
+        description: "Chinese. Family style.",
+        // map: TODO — the link provided was C'Bon's, so it's left out until the right one is added
+      },
+      {
+        name: "Planète Nours", price: 2, area: "Mahajungabe",
+        description: "Bar.",
+        map: "https://www.google.com/maps/place/Plan%C3%A8te+Nours/@-15.7248533,46.3092979,16z/data=!4m6!3m5!1s0x2203fbef4470ee39:0x50be9443e7469949!8m2!3d-15.7248534!4d46.3120553!16s%2Fg%2F11yz9rlq_2",
+      },
+      {
+        name: "Bord", price: 1, area: "Bord",
+        description: "Skewers. Soup. Build your own tacos. Local favorite.",
+        map: "https://www.google.com/maps/place/Bord+de+la+mer/@-15.7231002,46.3038463,17z/data=!4m6!3m5!1s0x2203fb81f2c9c731:0x88e496416be5c871!8m2!3d-15.7258016!4d46.304402!16s%2Fg%2F11fky_3kkl",
+      },
+      {
+        name: "Le Guest", price: 2, area: "La Corniche",
+        description: "Café catering to expats. Breakfast. Functioning wifi. Ocean view.",
+        map: "https://www.google.com/maps/place/Le+guest/@-15.7195438,46.2989255,16z/data=!4m6!3m5!1s0x2203fb37bbc7dd5f:0x6c005eef34c583bd!8m2!3d-15.7196263!4d46.3034271!16s%2Fg%2F11c1qbz06h",
+      },
+      {
+        name: "C'Gasy", price: 2, area: "Village Touristique",
+        description: "Local favorite. Seafood.",
+        map: "https://www.google.com/maps/place/C'Gasy/@-15.7066824,46.3072861,17.5z/data=!4m6!3m5!1s0x2203fbf09ef1dbeb:0x6dda007332123a7f!8m2!3d-15.7048929!4d46.3078557!16s%2Fg%2F11t86c2z2z",
+      },
+      {
+        name: "Lo següent", price: 2, area: "Village Touristique",
+        description: "Best ice cream in Madagascar. Pizza. Shaped like shipping containers.",
+        map: "https://www.google.com/maps/place/Lo+seg%C3%BCent/@-15.7094341,46.3046387,17z/data=!4m6!3m5!1s0x2203fb247ff80ce3:0xff50005fdfc3d8fe!8m2!3d-15.7078429!4d46.3059169!16s%2Fg%2F11mvs5s8km",
+      },
+      {
+        name: "Bolo", price: 2, area: "Tsara Mandroso",
+        description: "Best pizza. Gelato.",
+        map: "https://www.google.com/maps/place/Bolo+-+Italian+Restaurant+%26+Gelato/@-15.7060183,46.3210202,15.25z/data=!4m6!3m5!1s0x2203fbfb763c1f37:0xfc32b2d0c7052d52!8m2!3d-15.7057181!4d46.3213168!16s%2Fg%2F11k98q14kh",
+      },
+    ],
+    history: LOREM_HISTORY,
     see: [
       { name: "Ankarafantsika National Park", description: "Dry forest and lakes with lemurs and rich birdlife." },
       { name: "Cirque Rouge", description: "Eroded canyon of red, white and ochre sandstone." },
