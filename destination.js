@@ -95,22 +95,28 @@ function renderAttractionCard(attraction) {
   `;
 }
 
-// LODGING (photo on the left, details on the right)
-function renderLodgingCard(lodging) {
-  const photo = hasContent(lodging.photo)
-    ? `<img class="lodging-photo" src="${lodging.photo}" alt="${lodging.name}">`
-    : "";
+// HOTEL: one line in a neighbourhood's hotel list.
+function renderHotel(hotel) {
+  const cost = hasContent(hotel.cost) ? ` · ${hotel.cost}` : "";
   return `
-    <article class="info-card lodging-card">
-      ${photo}
-      <div class="lodging-body">
-        <h3>${lodging.name}</h3>
-        ${areaLine(lodging.area)}
-        ${field("Cost", lodging.cost)}
-        ${paragraph(lodging.description)}
-        ${websiteLink(lodging.website)}
-        ${websiteLink(lodging.map, "Map")}
-      </div>
+    <li>
+      <strong>${hotel.name}</strong>${cost}
+      ${websiteLink(hotel.website)}
+      ${websiteLink(hotel.map, "Map")}
+      ${paragraph(hotel.description)}
+    </li>
+  `;
+}
+
+// STAY AREA ("Where to stay"): a neighbourhood, what it's like, and hotels in it.
+// Same pattern as attraction → operators: a component that uses a smaller component for its list.
+function renderStayArea(area) {
+  return `
+    <article class="info-card stay-area-card">
+      <h3>${area.name}</h3>
+      ${paragraph(area.description)}
+      ${field("Hotels in this area", area.hotels,
+              list => `<ul class="hotel-list">${list.map(renderHotel).join("")}</ul>`)}
     </article>
   `;
 }
@@ -190,8 +196,8 @@ if (!item) {
       html: hasContent(item.gettingThere)
         ? `<ol class="steps">${item.gettingThere.map(step => `<li>${step}</li>`).join("")}</ol>`
         : "" },
-    { id: "lodging", heading: "Lodging",
-      html: renderList(item.stay, renderLodgingCard, "card-stack") },
+    { id: "stay", heading: "Where to stay",
+      html: renderList(item.stay, renderStayArea, "card-stack") },
     { id: "food", heading: "Food & Drink",
       html: renderList(item.eat, renderRestaurantCard, "card-stack") },
     { id: "history", heading: "History & Culture",

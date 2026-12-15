@@ -29,15 +29,16 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   coords        [latitude, longitude] for the map
 //   see           list of ATTRACTIONS     (Things to see)
 //   gettingThere  list of steps           (How to get there)
-//   stay          list of LODGINGS        (Lodging)
+//   stay          list of STAY AREAS      (Where to stay)
 //   eat           list of RESTAURANTS     (Food & Drink: restaurants, cafés and bars)
 //   history       paragraph               (History & Culture)
 //
 // ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], type (hidden, for search),
 //                gettingThere, operatorIds: ["operator id", ...], map }
-// LODGING      { name, photo, cost, description, website, map }
+// STAY AREA    { name, description, hotels: [HOTEL, ...] }   — a neighbourhood and what it's like
+// HOTEL        { name, cost, description, website, map }     — listed under its neighbourhood
 // RESTAURANT   { name, price (1, 2 or 3 → $, $$, $$$), description, website, map }
-//   area = neighbourhood within the destination (attractions, lodgings, restaurants), e.g. "La Corniche".
+//   area = neighbourhood within the destination (attractions, restaurants), e.g. "La Corniche".
 //   map = a Google Maps link to the place (in Google Maps: open the place, then copy the
 //         address bar or use Share → Copy link). Shown as a "Map ↗" link on the card.
 // OPERATOR     { id, name, contact, website }   — stored once in the operators list below
@@ -47,7 +48,35 @@ const items = [
     id: "mahajanga", title: "Mahajanga", region: "Northwest", aliases: ["Mahajunga", "Majunga"],
     description: "Port city on the northwest coast, known for its seafront promenade and sunsets; gateway to Ankarafantsika National Park.",
     tags: ["Beach", "Ecotourism"],
-    stay: [],
+    stay: [
+      {
+        name: "La Corniche",
+        description: "Seaside views, more touristy area. Closer to Village Touristique and the beach.",
+        hotels: [
+          { name: "Hôtel Vatobe",
+            map: "https://www.google.com/maps/place/H%C3%B4tel+Vatobe+Mahajanga+-+Piscine+%26+Restaurant/@-15.7108733,46.3061634,17z/data=!4m10!1m2!2m1!1sH%C3%B4tel+Vatobe+Mahajanga+-+Piscine+%26+Restaurant!3m6!1s0x2203fb22c303de07:0x3ef8474428e0b744!8m2!3d-15.7108887!4d46.3062167!15sCi5Iw7R0ZWwgVmF0b2JlIE1haGFqYW5nYSAtIFBpc2NpbmUgJiBSZXN0YXVyYW50kgENc3dpbW1pbmdfcG9vbOABAA!16s%2Fg%2F11g_x74xgb" },
+          { name: "Hôtel du Phare",
+            map: "https://www.google.com/maps/place/H%C3%B4tel+du+Phare/@-15.7152128,46.3009012,17z/data=!3m1!4b1!4m9!3m8!1s0x2203fb415d524f35:0x545058f2fc551982!5m2!4m1!1i2!8m2!3d-15.7152128!4d46.3009012!16s%2Fg%2F11c5515440" },
+          { name: "Baobab Tree Hotel & Spa",
+            website: "http://www.baobab-tree-hotel.mg/",
+            map: "https://www.google.com/maps/place/Baobab+Tree+Hotel+%26+Spa/@-15.7176965,46.3013162,17z/data=!3m1!4b1!4m9!3m8!1s0x2203fba719f31f13:0x1b3c08033eac3321!5m2!4m1!1i2!8m2!3d-15.7176965!4d46.3013162!16s%2Fg%2F1vmvyrdn" },
+        ],
+      },
+      {
+        name: "Mahajungabe",
+        description: "Cheaper options. Closer to more restaurants and grocery stores.",
+        hotels: [
+          { name: "Vieux Baobab Hotel",
+            map: "https://www.google.com/maps/place/Vieux+Baobab+Hotel/@-15.7237066,46.3096648,17z/data=!3m1!4b1!4m9!3m8!1s0x2203fb3a08a85da7:0x99c9c20d20088c8!5m2!4m1!1i2!8m2!3d-15.7237066!4d46.3096648!16s%2Fg%2F1tk04v04" },
+          { name: "Central Hotel Mahajanga",
+            map: "https://www.google.com/maps/place/Central+Hotel+Mahajanga/@-15.72335,46.31277,17z/data=!3m1!4b1!4m9!3m8!1s0x2203fb3a9b3cc98f:0x76c712068b241beb!5m2!4m1!1i2!8m2!3d-15.72335!4d46.31277!16s%2Fg%2F11b7f19s5c" },
+        ],
+      },
+      {
+        name: "Antsanitia",
+        description: "Beach resort 17 km to the north.",
+      },
+    ],
     eat: [
       {
         name: "Reg Halal Majunga", price: 1, area: "Mahajungabe",
@@ -299,11 +328,16 @@ const items = [
     ],
     stay: [
       {
-        name: "Example Lodge",
-        photo: "images/placeholder-photo.svg",
-        cost: "Lorem ipsum per night",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
-        website: "https://example.com",
+        name: "Example Neighbourhood",
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        hotels: [
+          {
+            name: "Example Lodge",
+            cost: "Lorem ipsum per night",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+            website: "https://example.com",
+          },
+        ],
       },
     ],
     eat: [

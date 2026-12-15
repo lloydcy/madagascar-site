@@ -33,7 +33,7 @@ A tourism website for Madagascar, built as a learning project.
 
 ## Destination page (decided)
 - Order: cover photo with name → section links → map (top right) → sections.
-- Sections: Things to see, How to get there, Lodging, Food & Drink, History & Culture. Each link jumps to its section.
+- Sections: Things to see, How to get there, Where to stay, Food & Drink, History & Culture. Each link jumps to its section.
 - Food & Drink holds restaurants, cafés and bars. Listings are the owner's personal favourites
   (e.g. Mahajanga, from when the owner lived there).
 - Map floats top right; content flows beside it, then full width below it (CSS float). Full width on phones.
@@ -41,11 +41,13 @@ A tourism website for Madagascar, built as a learning project.
 - Data model per type is documented at the top of `data.js`:
   - Attraction: name, description (What is it?), why, cost (list of lines), type (hidden, for future search),
     gettingThere, operatorIds.
-  - Lodging: name, photo (shown left), cost, description, website.
+  - Where to stay: a list of neighbourhoods (stay areas: name, description), each with
+    "Hotels in this area" (name, cost, description, website, map). The owner isn't a hotel expert,
+    so the value is the neighbourhood advice; hotels are a few the owner knows, not a full guide.
   - Restaurant: name, price (1–3 shown as $–$$$), description, website.
   - Tour operators: stored once in the `operators` list, referenced by id (may get their own pages later).
   - History & Culture is per destination.
-  - Attractions, lodgings and restaurants have an optional `map` field: a Google Maps link to the
+  - Attractions, hotels and restaurants have an optional `map` field: a Google Maps link to the
     place, shown as a "Map ↗" link. (Pins for every place on the destination map: planned later.)
 - Each type has its own render function (component) in `destination.js`.
 - Cover photos go in `images/destinations/<id>.jpg`.
