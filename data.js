@@ -30,7 +30,7 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   see           list of ATTRACTIONS     (Things to see)
 //   gettingThere  list of steps           (How to get there)
 //   stay          list of LODGINGS        (Lodging)
-//   eat           list of RESTAURANTS     (Food)
+//   eat           list of RESTAURANTS     (Food & Drink: restaurants, cafés and bars)
 //   history       paragraph               (History & Culture)
 //
 // ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], type (hidden, for search),

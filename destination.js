@@ -192,7 +192,7 @@ if (!item) {
         : "" },
     { id: "lodging", heading: "Lodging",
       html: renderList(item.stay, renderLodgingCard, "card-stack") },
-    { id: "food", heading: "Food",
+    { id: "food", heading: "Food & Drink",
       html: renderList(item.eat, renderRestaurantCard, "card-stack") },
     { id: "history", heading: "History & Culture",
       html: paragraph(item.history) },

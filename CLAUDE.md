@@ -33,7 +33,9 @@ A tourism website for Madagascar, built as a learning project.
 
 ## Destination page (decided)
 - Order: cover photo with name → section links → map (top right) → sections.
-- Sections: Things to see, How to get there, Lodging, Food, History & Culture. Each link jumps to its section.
+- Sections: Things to see, How to get there, Lodging, Food & Drink, History & Culture. Each link jumps to its section.
+- Food & Drink holds restaurants, cafés and bars. Listings are the owner's personal favourites
+  (e.g. Mahajanga, from when the owner lived there).
 - Map floats top right; content flows beside it, then full width below it (CSS float). Full width on phones.
 - **Hide-if-missing rule:** any field, card or section without data is not shown, and neither is its link.
 - Data model per type is documented at the top of `data.js`:
