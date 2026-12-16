@@ -45,6 +45,11 @@ function bulletList(lines) {
   return `<ul>${lines.map(line => `<li>${line}</li>`).join("")}</ul>`;
 }
 
+// A list becomes bullets, a single sentence stays a paragraph. Lets a field hold either.
+function listOrParagraph(value) {
+  return Array.isArray(value) ? bulletList(value) : paragraph(value);
+}
+
 // External link that opens in a new tab. Returns "" if there's no URL.
 function websiteLink(url, text = "Website") {
   if (!hasContent(url)) return "";
@@ -70,6 +75,25 @@ function renderOperator(operator) {
   return `<li><strong>${operator.name}</strong>${contact} ${websiteLink(operator.website)}</li>`;
 }
 
+// TAGS. "Guide Required" is a practical warning, so it always goes first and gets its own colour.
+const GUIDE_TAG = "Guide Required";
+
+// Put "Guide Required" first; keep every other tag in its original order.
+// This is a stable partition, O(n): one pass picks out the guide tag, one pass the rest.
+function sortTags(tags) {
+  return [
+    ...tags.filter(tag => tag === GUIDE_TAG),
+    ...tags.filter(tag => tag !== GUIDE_TAG),
+  ];
+}
+
+function renderTags(tags) {
+  if (!hasContent(tags)) return "";
+  return `<div class="tags">${tags.map(tag =>
+    `<span class="tag${tag === GUIDE_TAG ? " tag-guide" : ""}">${tag}</span>`
+  ).join("")}</div>`;
+}
+
 // ATTRACTION ("What to see")
 function renderAttractionCard(attraction) {
   // Look up each operator id in the shared operators list (data.js).
@@ -78,18 +102,20 @@ function renderAttractionCard(attraction) {
     .map(opId => operators.find(op => op.id === opId))
     .filter(Boolean);
 
-  // data-type stores the attraction type on the element for the future search;
-  // it isn't displayed anywhere.
+  const tags = sortTags(attraction.tags || []);
+  // data-tags also stores the tags on the element, ready for the future search.
   return `
-    <article class="info-card attraction-card" data-type="${attraction.type || ""}">
+    <article class="info-card attraction-card" data-tags="${tags.join(", ")}">
       <h3>${attraction.name}</h3>
       ${areaLine(attraction.area)}
+      ${renderTags(tags)}
       ${field("What is it?", attraction.description)}
       ${field("Why see it?", attraction.why)}
       ${field("Cost", attraction.cost, bulletList)}
-      ${field("Getting there", attraction.gettingThere)}
+      ${field("Getting there", attraction.gettingThere, listOrParagraph)}
       ${field("Tour operators", attractionOperators,
               list => `<ul class="operator-list">${list.map(renderOperator).join("")}</ul>`)}
+      ${websiteLink(attraction.website)}
       ${websiteLink(attraction.map, "Map")}
     </article>
   `;

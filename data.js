@@ -34,8 +34,9 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   drink         list of RESTAURANTS     (Where to drink: bars; same fields as a restaurant)
 //   history       paragraph               (History & Culture)
 //
-// ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], type (hidden, for search),
-//                gettingThere, operatorIds: ["operator id", ...], map }
+// ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], website,
+//                tags: ["tag", ...] (shown on the card; "Guide Required" always first; also for future search),
+//                gettingThere: ["option", ...] (or one sentence), operatorIds: ["operator id", ...], map }
 // STAY AREA    { name, description, hotels: [HOTEL, ...] }   — a neighbourhood and what it's like
 // HOTEL        { name, cost, description, website, map }     — listed under its neighbourhood
 // RESTAURANT   { name, price (1, 2 or 3 → $, $$, $$$), description, website, map }
@@ -158,10 +159,96 @@ const items = [
       },
     ],
     history: LOREM_HISTORY,
+    // Descriptions: drafts by Claude, partly rewritten by the owner.
     see: [
-      { name: "Ankarafantsika National Park", description: "Dry forest and lakes with lemurs and rich birdlife." },
-      { name: "Cirque Rouge", description: "Eroded canyon of red, white and ochre sandstone." },
-      { name: "Seafront promenade", description: "Evening walks, street food and sunsets over the bay." },
+      {
+        name: "Ankarafantsika National Park",
+        description: "Famous for bird watching and a large eroded canyon. Protected dry forest and lakes, home to eight lemur species, crocodiles and more than 120 kinds of birds. Day and night walks with park guides.",
+        website: "https://parcs-madagascar.com/en/parc/ankarafantsika-2",
+        tags: ["Nature", "National Park"],
+        gettingThere: [
+          "2-hour drive by private car",
+          "4-hour public bus from Mahajanga towards Marovoay",
+          "Can also stop on the way to or from Antananarivo",
+        ],
+        map: "https://www.google.com/maps/place/Ankarafantsika+National+Park/@-16.2194781,46.9373197,15.25z/data=!4m6!3m5!1s0x220372b32e895ecf:0x3a1eafa5e78c411a!8m2!3d-16.2233004!4d46.941659!16s%2Fm%2F027lzrr",
+      },
+      {
+        name: "Grottes de Belobaka (Belobaka Caves)",
+        description: "Limestone caves just east of the city where fossils of lemurs and hippos have been found. Traditional holy site. Visited with a local guide.",
+        tags: ["Nature", "Culture", "Guide Required", "Caves"],
+        gettingThere: ["1 hour by city bus", "30 minutes by private car or tuk-tuk"],
+        map: "https://www.google.com/maps/place/Grottes+de+Belobaka/@-15.6729779,46.3577137,12.63z/data=!4m14!1m7!3m6!1s0x220372b32e895ecf:0x3a1eafa5e78c411a!2sAnkarafantsika+National+Park!8m2!3d-16.2233004!4d46.941659!16s%2Fm%2F027lzrr!3m5!1s0x2203f126b6d5887f:0x61b21a68a0b6f0ec!8m2!3d-15.698559!4d46.403898!16s%2Fg%2F11q2y3vh06",
+      },
+      {
+        name: "Antsanitia",
+        description: "Quiet beach north of the city, with calm water and a resort.",
+        tags: ["Beach"],
+        gettingThere: ["1 hour by private car or tuk-tuk", "2 hours by public bus from Tsaramandroso"],
+        map: "https://www.google.com/maps/place/Antsanitia+Beach/@-15.5747633,46.2799389,11.63z/data=!4m6!3m5!1s0x2204090864a3b135:0xb785e8531f6ba654!8m2!3d-15.5648688!4d46.4188839!16s%2Fg%2F11b62qgt9x",
+      },
+      {
+        name: "Petite Plage",
+        description: "Main beach getaway north of the city centre. Many restaurants selling beer and freshly caught fish.",
+        tags: ["Beach"],
+        gettingThere: ["1 hour by city bus", "30 minutes by private car or tuk-tuk"],
+        map: "https://www.google.com/maps/place/Petite+plage/@-15.6603272,46.3201088,14.88z/data=!4m6!3m5!1s0x2203f900331249dd:0x446003e920b9df1e!8m2!3d-15.6630886!4d46.336236!16s%2Fg%2F11zgvvftqt",
+      },
+      {
+        name: "Cirque Rouge",
+        description: "Eroded canyon of red, white and ochre sandstone. Hike through the hollowed-out canyon or look from above. Best in the late-afternoon light.",
+        tags: ["Nature"],
+        gettingThere: ["1.5 hours by city bus", "30 minutes by tuk-tuk or private car"],
+        map: "https://www.google.com/maps/place/CIRQUE+ROUGE/@-15.6364456,46.3293955,13.88z/data=!4m6!3m5!1s0x2203f9cdf8e38a8f:0x1ad830473c6b0cda!8m2!3d-15.6367014!4d46.352741!16s%2Fg%2F11clyt4mtg",
+      },
+      {
+        name: "Katsepy Lighthouse",
+        description: "Old lighthouse on a clifftop across the bay from Mahajanga, with wide views over the sea.",
+        tags: ["History", "Nature", "Boat"],
+        gettingThere: ["Chartered boat"],
+        map: "https://www.google.com/maps/place/Lighthouse+Katsepy/@-15.7622646,46.189776,13z/data=!4m15!1m8!3m7!1s0x2203e24380e90987:0xf07ff1cecdc7781c!2sKatsepy,+Madagascar!3b1!8m2!3d-15.7645654!4d46.2414544!16s%2Fm%2F03qnb5q!3m5!1s0x2203e300144b6123:0x6170d2e54a14d136!8m2!3d-15.7161168!4d46.2166332!16s%2Fg%2F11xkyt6_q8",
+      },
+      {
+        name: "Mahabibo Market",
+        description: "Big, busy local market: produce, spices, fish and everyday goods.",
+        tags: ["Shopping", "Local"],
+        gettingThere: ["Walk, bus or tuk-tuk in the city"],
+        map: "https://www.google.com/maps/@-15.7149766,46.3254496,16.25z",
+      },
+      {
+        name: "Bazar Be Tourist Market",
+        description: "Central market with crafts and souvenirs.",
+        tags: ["Shopping"],
+        gettingThere: ["Walk, bus or tuk-tuk in the city"],
+        map: "https://www.google.com/maps/place/BAZAR+BE+Mahajanga/@-15.7228808,46.311469,17.75z/data=!4m6!3m5!1s0x2203fb7706393efb:0xe7830d22c5857c70!8m2!3d-15.7233875!4d46.3107031!16s%2Fg%2F11fm2xj7xf",
+      },
+      {
+        name: "Village Touristique",
+        description: "Seafront strip of beach bars and restaurants, lively in the evening.",
+        tags: ["Beach", "Bars"],
+        gettingThere: ["Walk, bus or tuk-tuk in the city"],
+        map: "https://www.google.com/maps/place/Village+Touristique/@-15.709198,46.3052756,15.5z/data=!4m6!3m5!1s0x2203fb7dba0be9d3:0x19e1501813fd6edf!8m2!3d-15.7041944!4d46.3092814!16s%2Fg%2F11p013693j",
+      },
+      {
+        name: "Bord de la Mer",
+        description: "Seafront boulevard with the city's famous giant baobab, street-food stalls and sunsets over the bay.",
+        tags: ["Local", "Bars", "Food", "Baobab"],
+        gettingThere: ["Walk, bus or tuk-tuk in the city"],
+        map: "https://www.google.com/maps/place/Bord+de+la+mer/@-15.7247669,46.3028644,16z/data=!4m6!3m5!1s0x2203fb81f2c9c731:0x88e496416be5c871!8m2!3d-15.7258016!4d46.304402!16s%2Fg%2F11fky_3kkl",
+      },
+      {
+        name: "Lac Sacré (Sacred Lake)",
+        description: "Sacred lake at Mangatsa, important to the Sakalava people. Local customs (fady) apply, so visit with a guide.",
+        tags: ["Nature", "Guide Required"],
+        gettingThere: ["1 hour by tuk-tuk or private car"],
+        map: "https://www.google.com/maps/place/Lac+Sacre/@-15.6255671,46.4169859,16.25z/data=!4m6!3m5!1s0x2203f63defaab5b1:0x78a7db60b28b3381!8m2!3d-15.6253222!4d46.4195608!16s%2Fg%2F11c1n1zz4b",
+      },
+      {
+        name: "Anjohibe",
+        description: "Large cave system with stalactites, where a former president once built an underground theatre, plus a waterfall and natural pools nearby. Go with an experienced guide.",
+        tags: ["Nature", "Caves", "Guide Required"],
+        gettingThere: ["About 4 hours by private car (4WD)"],
+      },
     ],
   },
 
@@ -372,7 +459,7 @@ const items = [
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
         why: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         cost: ["Entry: lorem ipsum", "Guide: lorem ipsum", "Transport: lorem ipsum"],
-        type: "Nature",
+        tags: ["Nature"],
         gettingThere: "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
         operatorIds: ["example-tours", "sample-safaris"],
       },

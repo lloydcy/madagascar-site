@@ -118,6 +118,13 @@ main {
   margin-right: 4px;
 }
 
+/* "Guide Required" stands out: a practical warning, not just a category */
+.tag-guide {
+  background: var(--color-rust);
+  color: #fff;
+  font-weight: 600;
+}
+
 /* ---------- Destination page (destination.html) ---------- */
 
 .back-link {
