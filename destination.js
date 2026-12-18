@@ -103,20 +103,29 @@ function renderAttractionCard(attraction) {
     .filter(Boolean);
 
   const tags = sortTags(attraction.tags || []);
+  // Photo on the left, text on the right. No photo → no image, and the text takes the full width.
+  // loading="lazy": the browser only downloads a photo when it's about to scroll into view.
+  const photo = hasContent(attraction.photo)
+    ? `<img class="card-photo" src="${attraction.photo}" alt="${attraction.name}" loading="lazy">`
+    : "";
+
   // data-tags also stores the tags on the element, ready for the future search.
   return `
-    <article class="info-card attraction-card" data-tags="${tags.join(", ")}">
-      <h3>${attraction.name}</h3>
-      ${areaLine(attraction.area)}
-      ${renderTags(tags)}
-      ${field("What is it?", attraction.description)}
-      ${field("Why see it?", attraction.why)}
-      ${field("Cost", attraction.cost, bulletList)}
-      ${field("Getting there", attraction.gettingThere, listOrParagraph)}
-      ${field("Tour operators", attractionOperators,
-              list => `<ul class="operator-list">${list.map(renderOperator).join("")}</ul>`)}
-      ${websiteLink(attraction.website)}
-      ${websiteLink(attraction.map, "Map")}
+    <article class="info-card attraction-card${photo ? " has-photo" : ""}" data-tags="${tags.join(", ")}">
+      ${photo}
+      <div class="card-body">
+        <h3>${attraction.name}</h3>
+        ${areaLine(attraction.area)}
+        ${renderTags(tags)}
+        ${field("What is it?", attraction.description)}
+        ${field("Why see it?", attraction.why)}
+        ${field("Cost", attraction.cost, bulletList)}
+        ${field("Getting there", attraction.gettingThere, listOrParagraph)}
+        ${field("Tour operators", attractionOperators,
+                list => `<ul class="operator-list">${list.map(renderOperator).join("")}</ul>`)}
+        ${websiteLink(attraction.website)}
+        ${websiteLink(attraction.map, "Map")}
+      </div>
     </article>
   `;
 }

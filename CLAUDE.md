@@ -41,7 +41,8 @@ A tourism website for Madagascar, built as a learning project.
 - Map floats top right; content flows beside it, then full width below it (CSS float). Full width on phones.
 - **Hide-if-missing rule:** any field, card or section without data is not shown, and neither is its link.
 - Data model per type is documented at the top of `data.js`:
-  - Attraction: name, description (What is it?), why, cost (list of lines), website,
+  - Attraction: name, photo (square "postcard" on the left of the card; on top on phones), description (What is it?), why,
+    cost (list of lines), website,
     tags (shown on the card; "Guide Required" always first, highlighted; also for future search),
     gettingThere (list of options), operatorIds.
     Card order (owner tried a table-style order and preferred this one): name, tags, What is it?,
@@ -55,7 +56,9 @@ A tourism website for Madagascar, built as a learning project.
   - Attractions, hotels and restaurants have an optional `map` field: a Google Maps link to the
     place, shown as a "Map ↗" link. (Pins for every place on the destination map: planned later.)
 - Each type has its own render function (component) in `destination.js`.
-- Cover photos go in `images/destinations/<id>.jpg`.
+- Cover photos go in `images/destinations/<id>.jpg`; attraction photos in `images/attractions/<name>.jpg`.
+- Photos: the owner's originals are large; save web-sized copies (800 px on the long side, JPEG ~80%
+  quality, about 100–150 KB) into `images/`, never the originals.
 - Planned: operator pages; a search over attractions using `tags`.
 
 ## Planned: itineraries (not built yet)

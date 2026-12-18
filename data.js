@@ -34,7 +34,8 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   drink         list of RESTAURANTS     (Where to drink: bars; same fields as a restaurant)
 //   history       paragraph               (History & Culture)
 //
-// ATTRACTION   { name, description (What is it?), why, cost: ["line", ...], website,
+// ATTRACTION   { name, photo (shown on the left, e.g. "images/attractions/<name>.jpg"),
+//                description (What is it?), why, cost: ["line", ...], website,
 //                tags: ["tag", ...] (shown on the card; "Guide Required" always first; also for future search),
 //                gettingThere: ["option", ...] (or one sentence), operatorIds: ["operator id", ...], map }
 // STAY AREA    { name, description, hotels: [HOTEL, ...] }   — a neighbourhood and what it's like
@@ -163,6 +164,7 @@ const items = [
     see: [
       {
         name: "Ankarafantsika National Park",
+        photo: "images/attractions/ankarafantsika.jpg",
         description: "Famous for bird watching and a large eroded canyon. Protected dry forest and lakes, home to eight lemur species, crocodiles and more than 120 kinds of birds. Day and night walks with park guides.",
         website: "https://parcs-madagascar.com/en/parc/ankarafantsika-2",
         tags: ["Nature", "National Park"],
@@ -175,6 +177,7 @@ const items = [
       },
       {
         name: "Grottes de Belobaka (Belobaka Caves)",
+        photo: "images/attractions/belobaka.jpg",
         description: "Limestone caves just east of the city where fossils of lemurs and hippos have been found. Traditional holy site. Visited with a local guide.",
         tags: ["Nature", "Culture", "Guide Required", "Caves"],
         gettingThere: ["1 hour by city bus", "30 minutes by private car or tuk-tuk"],
@@ -196,6 +199,7 @@ const items = [
       },
       {
         name: "Cirque Rouge",
+        photo: "images/attractions/cirque-rouge.jpg",
         description: "Eroded canyon of red, white and ochre sandstone. Hike through the hollowed-out canyon or look from above. Best in the late-afternoon light.",
         tags: ["Nature"],
         gettingThere: ["1.5 hours by city bus", "30 minutes by tuk-tuk or private car"],
@@ -238,6 +242,7 @@ const items = [
       },
       {
         name: "Lac Sacré (Sacred Lake)",
+        photo: "images/attractions/lac-sacre.jpg",
         description: "Sacred lake at Mangatsa, important to the Sakalava people. Local customs (fady) apply, so visit with a guide.",
         tags: ["Nature", "Guide Required"],
         gettingThere: ["1 hour by tuk-tuk or private car"],
@@ -245,6 +250,7 @@ const items = [
       },
       {
         name: "Anjohibe",
+        photo: "images/attractions/anjohibe.jpg",
         description: "Large cave system with stalactites, where a former president once built an underground theatre, plus a waterfall and natural pools nearby. Go with an experienced guide.",
         tags: ["Nature", "Caves", "Guide Required"],
         gettingThere: ["About 4 hours by private car (4WD)"],
