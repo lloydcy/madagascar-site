@@ -35,6 +35,10 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //   history       paragraph               (History & Culture)
 //
 // ATTRACTION   { name, photo (shown on the left, e.g. "images/attractions/<name>.jpg"),
+//                photoFocus: which part of the photo the square crop keeps, e.g. "22% center"
+//                            (horizontal, vertical; default is the middle),
+//                photoCredit: { author, licence, licenceUrl, source }  (only when the licence requires
+//                credit, e.g. CC BY / CC BY-SA; not for CC0 or the owner's photos; shown under the photo),
 //                description (What is it?), why, cost: ["line", ...], website,
 //                tags: ["tag", ...] (shown on the card; "Guide Required" always first; also for future search),
 //                gettingThere: ["option", ...] (or one sentence), operatorIds: ["operator id", ...], map }
@@ -192,6 +196,7 @@ const items = [
       },
       {
         name: "Petite Plage",
+        photo: "images/attractions/petite-plage.jpg",
         description: "Main beach getaway north of the city centre. Many restaurants selling beer and freshly caught fish.",
         tags: ["Beach"],
         gettingThere: ["1 hour by city bus", "30 minutes by private car or tuk-tuk"],
@@ -207,6 +212,13 @@ const items = [
       },
       {
         name: "Katsepy Lighthouse",
+        photo: "images/attractions/katsepy-lighthouse.jpg",
+        photoCredit: {
+          author: "Anai171",
+          licence: "CC BY-SA 4.0",
+          licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Phare_Eiffel,_Katsepy,_R%C3%A9gion_Boeny.jpg",
+        },
         description: "Old lighthouse on a clifftop across the bay from Mahajanga, with wide views over the sea.",
         tags: ["History", "Nature", "Boat"],
         gettingThere: ["Chartered boat"],
@@ -214,6 +226,7 @@ const items = [
       },
       {
         name: "Mahabibo Market",
+        photo: "images/attractions/mahabibo-market.jpg",
         description: "Big, busy local market: produce, spices, fish and everyday goods.",
         tags: ["Shopping", "Local"],
         gettingThere: ["Walk, bus or tuk-tuk in the city"],
@@ -221,6 +234,13 @@ const items = [
       },
       {
         name: "Bazar Be Tourist Market",
+        photo: "images/attractions/bazar-be.jpg",
+        photoCredit: {
+          author: "Francis de Chambure",
+          licence: "CC BY-SA 3.0",
+          licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Mahajanga_bazarybe.jpg",
+        },
         description: "Central market with crafts and souvenirs.",
         tags: ["Shopping"],
         gettingThere: ["Walk, bus or tuk-tuk in the city"],
@@ -228,6 +248,8 @@ const items = [
       },
       {
         name: "Village Touristique",
+        photo: "images/attractions/village-touristique.jpg",
+        photoFocus: "22% center", // wide panorama: keep the lifeguard towers in the square crop
         description: "Seafront strip of beach bars and restaurants, lively in the evening.",
         tags: ["Beach", "Bars"],
         gettingThere: ["Walk, bus or tuk-tuk in the city"],
@@ -235,6 +257,13 @@ const items = [
       },
       {
         name: "Bord de la Mer",
+        photo: "images/attractions/bord-de-la-mer.jpg",
+        photoCredit: {
+          author: "Lalinah",
+          licence: "CC BY-SA 4.0",
+          licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          source: "https://commons.wikimedia.org/wiki/File:Bord_de_la_mer_Mahajanga.jpg",
+        },
         description: "Seafront boulevard with the city's famous giant baobab, street-food stalls and sunsets over the bay.",
         tags: ["Local", "Bars", "Food", "Baobab"],
         gettingThere: ["Walk, bus or tuk-tuk in the city"],

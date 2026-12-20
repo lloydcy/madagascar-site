@@ -354,11 +354,31 @@ main.destination-main {
   box-shadow: 0 3px 8px rgba(29, 31, 42, 0.18);
   transform: rotate(-2deg);
   margin: 4px;            /* room for the tilt so the corners aren't clipped */
+  display: block;
+}
+
+/* The figure holds the postcard and its credit caption; it's the flex item now. */
+.card-figure {
+  margin: 0;
   flex-shrink: 0;         /* the photo keeps its size; the text column gives way */
   /* Centre the postcard on the "cross axis", the direction across the flex row.
      Side by side (a row), that's vertical. On phones the card becomes a column,
      so the cross axis flips to horizontal: the same rule centres it left-right. */
   align-self: center;
+}
+
+/* Credit under a photo that isn't the owner's, e.g. "Photo: Jane Doe, CC BY-SA 3.0, resized" */
+.photo-credit {
+  max-width: 196px;       /* the postcard's width, so long credits wrap under it */
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.photo-credit a {
+  color: inherit;
 }
 
 .card-body {

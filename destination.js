@@ -94,6 +94,20 @@ function renderTags(tags) {
   ).join("")}</div>`;
 }
 
+// PHOTO CREDIT for photos that aren't the owner's. Creative Commons licences ask for
+// author, source, licence (with a link) and a note if the photo was changed (we resize it).
+// No credit object → "" (the owner's own photos have none).
+function photoCredit(credit) {
+  if (!hasContent(credit)) return "";
+  const author = hasContent(credit.source)
+    ? `<a href="${credit.source}" target="_blank" rel="noopener">${credit.author}</a>`
+    : credit.author;
+  const licence = hasContent(credit.licenceUrl)
+    ? `<a href="${credit.licenceUrl}" target="_blank" rel="noopener">${credit.licence}</a>`
+    : credit.licence;
+  return `<figcaption class="photo-credit">Photo: ${author}, ${licence}, resized</figcaption>`;
+}
+
 // ATTRACTION ("What to see")
 function renderAttractionCard(attraction) {
   // Look up each operator id in the shared operators list (data.js).
@@ -105,8 +119,13 @@ function renderAttractionCard(attraction) {
   const tags = sortTags(attraction.tags || []);
   // Photo on the left, text on the right. No photo → no image, and the text takes the full width.
   // loading="lazy": the browser only downloads a photo when it's about to scroll into view.
+  // <figure> groups the photo with its caption (the credit), so they move together.
   const photo = hasContent(attraction.photo)
-    ? `<img class="card-photo" src="${attraction.photo}" alt="${attraction.name}" loading="lazy">`
+    ? `<figure class="card-figure">
+         <img class="card-photo" src="${attraction.photo}" alt="${attraction.name}" loading="lazy"
+              ${hasContent(attraction.photoFocus) ? `style="object-position: ${attraction.photoFocus}"` : ""}>
+         ${photoCredit(attraction.photoCredit)}
+       </figure>`
     : "";
 
   // data-tags also stores the tags on the element, ready for the future search.

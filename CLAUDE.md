@@ -57,6 +57,12 @@ A tourism website for Madagascar, built as a learning project.
     place, shown as a "Map ↗" link. (Pins for every place on the destination map: planned later.)
 - Each type has its own render function (component) in `destination.js`.
 - Cover photos go in `images/destinations/<id>.jpg`; attraction photos in `images/attractions/<name>.jpg`.
+- Photos from others (e.g. Wikimedia Commons, CC0 / CC BY / CC BY-SA only, never NC/ND) get a
+  `photoCredit` { author, licence, licenceUrl, source }, shown as a caption under the postcard,
+  **only when the licence requires attribution** (CC BY / CC BY-SA). Owner's decision: for CC0
+  photos and the owner's own photos, store no credit data at all.
+- `photoFocus` (optional, e.g. "22% center") picks which part of a photo the square crop keeps;
+  useful for panoramas.
 - Photos: the owner's originals are large; save web-sized copies (800 px on the long side, JPEG ~80%
   quality, about 100–150 KB) into `images/`, never the originals.
 - Planned: operator pages; a search over attractions using `tags`.
