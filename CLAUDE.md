@@ -127,6 +127,8 @@ Destination descriptions are placeholder drafts written by Claude; the owner wil
 - Preview: `.claude/serve.ps1` serves the folder at http://localhost:8080 (Python and Node are not installed).
 - Git: installed at `C:\Program Files\Git\cmd\git.exe` (may not be on PATH in older sessions).
   This folder is a Git repository on branch `main`. Commit identity is set for this project only:
-  name `lloydcy`, placeholder email `lloydcy@example.com` (owner doesn't want a real email in public history;
-  switch to a GitHub noreply address if the project is published on GitHub).
+  name `lloydcy`, email `101066711+lloydcy@users.noreply.github.com` (GitHub's private noreply address;
+  the owner doesn't want a real email in history). Earlier commits used the placeholder
+  `lloydcy@example.com`; they are left as they are.
+- GitHub: the code is on GitHub as the private repo `lloydcy/madagascar-site` (remote `origin`, branch `main`).
 - Node.js not yet installed.
