@@ -494,6 +494,11 @@ main.destination-main {
   border-radius: 0 0 8px 8px;
   border-top: 3px solid var(--color-orange);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  /* An open dropdown takes precedence over the region buttons. When the bar wraps onto
+     two rows, the buttons on row 2 come later in the page, so by default they're drawn
+     on top of a row-1 dropdown and steal the mouse. z-index lifts the dropdown above them,
+     so moving down into it stays inside the open menu instead of hovering the region below. */
+  z-index: 10;
 }
 
 .dropdown a {
