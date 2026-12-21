@@ -39,7 +39,7 @@ const LOREM_HISTORY = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
 //                            (horizontal, vertical; default is the middle),
 //                photoCredit: { author, licence, licenceUrl, source }  (only when the licence requires
 //                credit, e.g. CC BY / CC BY-SA; not for CC0 or the owner's photos; shown under the photo),
-//                description (What is it?), why, cost: ["line", ...], website,
+//                description (What is it?), cost: ["line", ...], website,
 //                tags: ["tag", ...] (shown on the card; "Guide Required" always first; also for future search),
 //                gettingThere: ["option", ...] (or one sentence), operatorIds: ["operator id", ...], map }
 // STAY AREA    { name, description, hotels: [HOTEL, ...] }   — a neighbourhood and what it's like
@@ -492,7 +492,6 @@ const items = [
       {
         name: "Example Attraction", // PLACEHOLDER
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-        why: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         cost: ["Entry: lorem ipsum", "Guide: lorem ipsum", "Transport: lorem ipsum"],
         tags: ["Nature"],
         gettingThere: "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",

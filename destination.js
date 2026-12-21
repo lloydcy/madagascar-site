@@ -24,7 +24,7 @@ function hasContent(value) {
   return true;
 }
 
-// A labelled field, e.g. "Why see it?" + its text. Returns "" (nothing) if there's no value.
+// A labelled field, e.g. "Cost" + its text. Returns "" (nothing) if there's no value.
 // format turns the raw value into HTML (default: a paragraph).
 // This one function enforces the "don't show what's missing" rule for every field.
 function field(label, value, format = paragraph) {
@@ -137,7 +137,6 @@ function renderAttractionCard(attraction) {
         ${areaLine(attraction.area)}
         ${renderTags(tags)}
         ${field("What is it?", attraction.description)}
-        ${field("Why see it?", attraction.why)}
         ${field("Cost", attraction.cost, bulletList)}
         ${field("Getting there", attraction.gettingThere, listOrParagraph)}
         ${field("Tour operators", attractionOperators,

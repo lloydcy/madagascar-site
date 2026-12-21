@@ -41,12 +41,12 @@ A tourism website for Madagascar, built as a learning project.
 - Map floats top right; content flows beside it, then full width below it (CSS float). Full width on phones.
 - **Hide-if-missing rule:** any field, card or section without data is not shown, and neither is its link.
 - Data model per type is documented at the top of `data.js`:
-  - Attraction: name, photo (square "postcard" on the left of the card; on top on phones), description (What is it?), why,
+  - Attraction: name, photo (square "postcard" on the left of the card; on top on phones), description (What is it?),
     cost (list of lines), website,
     tags (shown on the card; "Guide Required" always first, highlighted; also for future search),
     gettingThere (list of options), operatorIds.
     Card order (owner tried a table-style order and preferred this one): name, tags, What is it?,
-    Why see it?, Cost, Getting there, Tour operators, then Website ↗ and Map ↗ links at the bottom.
+    Cost, Getting there, Tour operators, then Website ↗ and Map ↗ links at the bottom.
   - Where to stay: a list of neighbourhoods (stay areas: name, description), each with
     "Hotels in this area" (name, cost, description, website, map). The owner isn't a hotel expert,
     so the value is the neighbourhood advice; hotels are a few the owner knows, not a full guide.
