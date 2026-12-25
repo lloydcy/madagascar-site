@@ -659,6 +659,13 @@ main.landing {
   margin-top: 10px;
 }
 
+/* Smaller headings inside a section, e.g. the periods in History */
+.landing-section .inner > h3 {
+  font-size: 22px;
+  color: var(--color-rust-dark);
+  margin: 32px 0 8px;
+}
+
 .landing-section p {
   line-height: 1.7;
   color: var(--color-text-muted);

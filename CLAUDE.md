@@ -19,7 +19,8 @@ A tourism website for Madagascar, built as a learning project.
   - Sites (things to see and do)
 - **General Madagascar information:** practical and background info for visitors.
 - **Landing page sections (in order):** Why Madagascar?, Top Destinations, History, Culture, Wildlife, Language.
-  Text is lorem ipsum placeholder; the owner will write it. Language will later get useful phrases
+  History has its real text (edited by the owner); the other sections are
+  lorem ipsum placeholders the owner will write. Language will later get useful phrases
   and links to language-learning tools.
 - **Region menu (on every page):** the regions across the top; hover/click a region to see a dropdown
   of its destinations. Regions are NOT clickable/pages yet; only destinations are links.
