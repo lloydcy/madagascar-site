@@ -30,8 +30,36 @@
     <section id="why" class="landing-section">
       <div class="inner">
         <h2>Why Madagascar?</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+        <!-- Three topics. To choose the destinations for a topic, write their ids from data.js
+             between the quotes of data-destinations, separated by commas. For example:
+               data-destinations="mahajanga, st-marie"
+             home.js turns each id into a link to that destination's page, in the order you write them.
+             While the quotes are empty, nothing is shown. -->
+
+        <article id="why-beaches" class="topic">
+          <h3>Beaches and the sea</h3>
+          <p>The northwest has sheltered bays and islands, including the Nosy Be archipelago, where people swim, snorkel, dive and travel between islands by boat. Île Sainte-Marie, off the northeast coast, has palm-lined beaches and fishing villages. In the southwest, a long coral reef runs near Ifaty and Anakao, where Vezo fishermen still sail outrigger canoes. In the far north, steady winds from about April to November draw kitesurfers and windsurfers to Sakalava Bay and the Emerald Sea.</p>
+          <p>Humpback whales come from Antarctic waters to breed and are usually seen from June to September, especially around Île Sainte-Marie. Whale sharks feed near Nosy Be towards the end of the year, with November a good month to see them. Beach weather is generally best from April to December. January to March is the wettest period, with a risk of cyclones.</p>
+          <!-- DESTINATIONS for beaches: add ids between the quotes -->
+          <div class="topic-destinations" data-destinations=""></div>
+        </article>
+
+        <article id="why-nature" class="topic">
+          <h3>Ecotourism and biodiversity</h3>
+          <p>Madagascar has been separated from mainland Africa for around 165 million years, so most of its plants and animals evolved in isolation. About 90% of its plant species, and nearly all of its native land mammals, reptiles and amphibians, live nowhere else. They include more than 100 species of lemur and around half of the world's chameleon species. Habitats range from rainforest in the east to dry baobab forest in the west and spiny forest in the south.</p>
+          <p>Many of these species are at risk: about 95% of lemur species are threatened with extinction, and forest loss is a major cause. Nearly all national parks require a local guide, which brings income to nearby communities, and some reserves, such as Anja, are run by the communities themselves. Visitors are asked to stay on the trails, keep their distance from animals and never feed them. September to November is a good time for wildlife, and many lemurs have young then.</p>
+          <!-- DESTINATIONS for ecotourism: add ids between the quotes -->
+          <div class="topic-destinations" data-destinations=""></div>
+        </article>
+
+        <article id="why-culture" class="topic">
+          <h3>History and culture</h3>
+          <p>The Malagasy people descend mainly from settlers who crossed the Indian Ocean from Southeast Asia and from people who came from East Africa. The Malagasy language is related to languages spoken in Borneo. Places to see this history include Ambohimanga, a royal hill near Antananarivo and a UNESCO World Heritage Site, and the pirate cemetery on Île Sainte-Marie. France annexed the island in 1896, and Madagascar became independent on 26 June 1960.</p>
+          <p>Respect for ancestors is central to Malagasy life. In the highlands, some families hold a <em>famadihana</em>, a reburial ceremony in which relatives are wrapped in new shrouds with music and dancing. Local taboos, called <em>fady</em>, differ from place to place, so it helps to ask a guide what applies. Traditional arts include the woodcarving of the Zafimaniry people, near Ambositra, and <em>hiragasy</em>, a highland performing art. UNESCO lists both as cultural heritage.</p>
+          <!-- DESTINATIONS for history and culture: add ids between the quotes -->
+          <div class="topic-destinations" data-destinations=""></div>
+        </article>
       </div>
     </section>
 
