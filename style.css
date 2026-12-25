@@ -664,6 +664,48 @@ main.landing {
   color: var(--color-text-muted);
 }
 
+/* "Why Madagascar?" topics: each has a subheading, text and links to destinations */
+.topic {
+  margin-top: 36px;
+  scroll-margin-top: 70px;
+}
+
+.topic h3 {
+  font-size: 24px;
+  color: var(--color-rust);
+  margin: 0 0 8px;
+}
+
+.topic-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* No destinations chosen yet: take up no space */
+.topic-destinations:empty {
+  display: none;
+}
+
+.topic-destinations .field-label {
+  width: 100%; /* the label gets its own line above the links */
+}
+
+.topic-destinations a {
+  background: var(--color-clay);
+  color: var(--color-rust-dark);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.topic-destinations a:hover {
+  background: var(--color-rust);
+  color: #fff;
+}
+
 .see-all {
   display: inline-block;
   margin-top: 16px;

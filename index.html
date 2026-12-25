@@ -30,8 +30,38 @@
     <section id="why" class="landing-section">
       <div class="inner">
         <h2>Why Madagascar?</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+        <!-- Three topics. To choose the destinations for a topic, write their ids from data.js
+             between the quotes of data-destinations, separated by commas. For example:
+               data-destinations="mahajanga, st-marie"
+             home.js turns each id into a link to that destination's page, in the order you write them.
+             While the quotes are empty, nothing is shown. -->
+
+        <article id="why-beaches" class="topic">
+          <h3>Beaches and the sea</h3>
+          <p>Madagascar is home to some of the world's most pristine beaches. From the remote palm-lined shores of Masoala in the northeast to the long coral reefs of the southwestern coast, you are never far from an idyllic beach getaway.</p>
+          <p>From June to September, watch humpback whales off Île Sainte-Marie, where they arrive from Antarctic waters to breed. Swim with sea turtles around Nosy Be, then hop between its neighbouring islands by boat. Dive the coral reefs of Ifaty and Anakao, or glide across the lagoon in a traditional outrigger canoe with the Vezo, the seafaring people of the southwest. Surf the waves of Ft. Dauphin, and let the steady winds of the far north carry you across Sakalava Bay and the turquoise Emerald Sea by windsurf or kite.</p>
+          <!-- DESTINATIONS for beaches: add ids between the quotes -->
+          <div class="topic-destinations" data-destinations=""></div>
+        </article>
+
+        <article id="why-nature" class="topic">
+          <h3>Ecotourism and biodiversity</h3>
+          <p>The most distinctive part of Madagascar is its biodiversity. Separated from mainland Africa for around 165 million years, the island became a world of its own, where most plants and animals evolved in isolation. About 90% of Madagascar's plant species, and nearly all of its native land mammals, reptiles and amphibians, live nowhere else on Earth.</p>
+          <p>More than 100 lemur species live here. Hear the haunting call of the indri, the largest living lemur, echo through the rainforest at dawn. Watch sifakas leap sideways across the ground, and look for ring-tailed lemurs among the rocks of the south. Madagascar is also a unique haven for ornithological enthusiasts. Over 100 bird species are found only on the island, including the helmet vanga of the northeastern rainforest, with its huge blue bill. The island is also home to about half of the world's chameleon species, some small enough to sit on the head of a match.</p>
+          <p>That makes every forest here precious. About 95% of lemur species are threatened with extinction, and forest loss is a major cause. Your visit can help: nearly all national parks require a local guide, which brings income to nearby communities, and some reserves, such as Anja, are run by the communities themselves.</p>
+          <p>Whether you want to see the unique spiny forest of the South, the magnificent baobabs of the West, the coastal rainforest of the Northeast, or the dramatic rock landscapes of Isalo, Madagascar has a diverse set of landscapes for you to enjoy.</p>
+          <!-- DESTINATIONS for ecotourism: add ids between the quotes -->
+          <div class="topic-destinations" data-destinations=""></div>
+        </article>
+
+        <article id="why-culture" class="topic">
+          <h3>History and culture</h3>
+          <p> Madagascar also boasts a rich and diverse cultural tradition. The Malagasy people descend mainly from settlers who crossed the Indian Ocean from Southeast Asia and from people who came from East Africa. Divided into 18 ethnic groups, cultural practices vary by region. The most famous historical site lies at the center of the capital: The Rova Palace, home to the traditional home of the Merina kings and the national museum of Malagasy history.</p>
+          <p>Respect for ancestors is central to Malagasy life. In the highlands, some families hold a <em>famadihana</em>, a reburial ceremony in which relatives are wrapped in new shrouds with music and dancing. Local taboos, called <em>fady</em>, differ from place to place, so it helps to ask a guide what applies. Traditional arts include the woodcarving of the Zafimaniry people, near Ambositra, and <em>hiragasy</em>, a highland performing art. UNESCO lists both as cultural heritage.</p>
+          <!-- DESTINATIONS for history and culture: add ids between the quotes -->
+          <div class="topic-destinations" data-destinations=""></div>
+        </article>
       </div>
     </section>
 
