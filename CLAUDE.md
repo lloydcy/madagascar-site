@@ -20,7 +20,8 @@ A tourism website for Madagascar, built as a learning project.
 - **General Madagascar information:** practical and background info for visitors.
 - **Landing page sections (in order):** Why Madagascar?, Top Destinations, History, Culture, Wildlife, Language.
   Text is lorem ipsum placeholder; the owner will write it. Exception: Why Madagascar? has real text,
-  written by Claude at the owner's request from facts on tour operator sites (own wording, no promotion).
+  written by Claude and the owner from facts on tour operator sites (own wording). Tone: inviting, "sell it",
+  but every claim factual. No weather advice here: that gets its own section later.
 - **Why Madagascar? topics:** Beaches and the sea, Ecotourism and biodiversity, History and culture. Each ends with
   a `data-destinations=""` slot in `index.html` where the owner writes destination ids; `home.js` turns them into
   links. The owner chooses the destinations; an empty slot shows nothing.
